@@ -1,7 +1,11 @@
 package encoding
 
 import (
+	"encoding/json"
+	"os"
+
 	"github.com/hive-bootcamp/final-project-encoding-go/models"
+	"gopkg.in/yaml.v3"
 )
 
 // JSONData тип для перекодирования из JSON в YAML
@@ -27,7 +31,23 @@ type MyEncoder interface {
 func (j *JSONData) Encoding() error {
 	// ниже реализуйте метод
 	// ...
-
+	file, err := os.ReadFile(j.FileInput)
+	 if err != nil{
+		return err   
+	}
+    err = json.Unmarshal(file, j.DockerCompose)
+	if err != nil{
+		return err
+	}
+	
+	yamlData, err := yaml.Marshal(j.DockerCompose)
+	if err != nil{
+		return err
+	}
+	err = os.WriteFile(j.FileOutput, yamlData, 0644)
+    if err != nil {
+        return err
+    }
 	return nil
 }
 
@@ -35,6 +55,23 @@ func (j *JSONData) Encoding() error {
 func (y *YAMLData) Encoding() error {
 	// Ниже реализуйте метод
 	// ...
-
+	file, err := os.ReadFile(y.FileInput)
+	 if err != nil{
+		return err
+	 }
+    err = yaml.Unmarshal(file, y.DockerCompose)
+	if err != nil{
+		return err
+	}
+	
+	jsonData, err := json.Marshal(y.DockerCompose)
+	if err != nil{
+		return err
+	}
+	err = os.WriteFile(y.FileOutput, jsonData, 0644)
+    if err != nil {
+        return err
+    }
 	return nil
+	
 }
